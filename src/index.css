@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.adobe.com/fonts/cronos');
+@import url('https://fonts.adobe.com/fonts/din-next');
+
+@layer base {
+  :root {
+    /* Dark Executive Theme */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Gold Excellence Accent */
+    --primary: 43 74% 49%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.75rem;
+
+    /* Custom Excellence Colors */
+    --excellence-gold: 43 74% 49%;
+    --excellence-gold-glow: 43 74% 60%;
+    --excellence-platinum: 210 20% 80%;
+    --excellence-bronze: 30 60% 45%;
+    
+    /* Performance Tier Colors - Institutional, muted */
+    --tier-top: 169 63% 31%;
+    --tier-high: 196 46% 44%;
+    --tier-medium: 42 46% 54%;
+    --tier-low: 36 40% 39%;
+
+    /* Depth & Glass Effects */
+    --glass-bg: 222 47% 10% / 0.8;
+    --glass-border: 222 30% 25% / 0.5;
+    --glow-gold: 43 74% 49% / 0.3;
+    --glow-teal: 173 80% 40% / 0.3;
+
+    /* Nexus Intelligence Theme */
+    --nexus-core: 43 74% 49%;
+    --nexus-core-glow: 43 74% 60%;
+    --nexus-synapse: 187 70% 55%;
+    --nexus-alert: 0 72% 51%;
+    --nexus-success: 142 71% 45%;
+    --nexus-glass: 222 47% 12% / 0.85;
+    --nexus-border: 222 30% 30% / 0.4;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 15%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    @apply overflow-hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DIN Next', 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cronos Pro', 'Space Grotesk', sans-serif;
+    font-weight: 300;
+  }
+}
+
+@layer components {
+  /* Glass Card Effect */
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--glass-bg)),
+      hsl(222 47% 8% / 0.9)
+    );
+    border: 1px solid hsl(var(--glass-border));
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--excellence-gold) / 0.3),
+      transparent
+    );
+  }
+
+  /* Glow Effects */
+  .glow-gold {
+    box-shadow: 
+      0 0 20px hsl(var(--glow-gold)),
+      0 0 40px hsl(var(--glow-gold)),
+      inset 0 0 20px hsl(var(--glow-gold));
+  }
+
+  .glow-teal {
+    box-shadow: 
+      0 0 20px hsl(var(--glow-teal)),
+      0 0 40px hsl(var(--glow-teal));
+  }
+
+  /* Tier Badges */
+  .tier-top {
+    background: linear-gradient(135deg, hsl(var(--tier-top)), hsl(142 71% 35%));
+    box-shadow: 0 0 20px hsl(var(--tier-top) / 0.4);
+  }
+
+  .tier-high {
+    background: linear-gradient(135deg, hsl(var(--tier-high)), hsl(173 80% 30%));
+    box-shadow: 0 0 20px hsl(var(--tier-high) / 0.4);
+  }
+
+  .tier-medium {
+    background: linear-gradient(135deg, hsl(var(--tier-medium)), hsl(45 93% 37%));
+    box-shadow: 0 0 20px hsl(var(--tier-medium) / 0.4);
+  }
+
+  .tier-low {
+    background: linear-gradient(135deg, hsl(var(--tier-low)), hsl(14 90% 45%));
+    box-shadow: 0 0 20px hsl(var(--tier-low) / 0.4);
+  }
+
+  /* Animated Background Grid */
+  .grid-bg {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+  }
+
+  /* Floating Particles */
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--excellence-gold));
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-30px) translateX(20px); opacity: 0.8; }
+  }
+
+  /* Hexagon Pattern */
+  .hex-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.05'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Text Gradients */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--excellence-gold)), hsl(var(--excellence-gold-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Pulse Animation */
+  .pulse-gold {
+    animation: pulseGold 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--excellence-gold) / 0.4); }
+    50% { box-shadow: 0 0 0 15px hsl(var(--excellence-gold) / 0); }
+  }
+
+  /* Score Ring Animation */
+  .score-ring {
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    animation: fillRing 2s ease-out forwards;
+  }
+
+  @keyframes fillRing {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Scan Line Effect */
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--excellence-gold)), transparent);
+    animation: scanDown 3s ease-in-out infinite;
+  }
+
+  @keyframes scanDown {
+    0% { top: 0; opacity: 1; }
+    50% { top: 100%; opacity: 0.5; }
+    100% { top: 0; opacity: 1; }
+  }
+
+  /* Navigation Hover Effect */
+  .nav-item {
+    @apply relative px-4 py-2 rounded-lg transition-all duration-300;
+  }
+
+  .nav-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--excellence-gold) / 0), hsl(var(--excellence-gold) / 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-item:hover::before {
+    opacity: 1;
+  }
+
+  /* Entity Card Hover */
+  .entity-card {
+    @apply transition-all duration-500 cursor-pointer;
+  }
+
+  .entity-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+      0 20px 40px hsl(222 47% 0% / 0.5),
+      0 0 30px hsl(var(--excellence-gold) / 0.2);
+  }
+
+  /* 3D Depth Effect */
+  .depth-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .depth-3d-child {
+    transform: translateZ(20px);
+  }
+
+  /* Nexus Intelligence Styles */
+  .nexus-panel {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      180deg,
+      hsl(var(--nexus-glass)),
+      hsl(222 47% 8% / 0.95)
+    );
+    border: 1px solid hsl(var(--nexus-border));
+    backdrop-filter: blur(30px);
+  }
+
+  .nexus-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--nexus-core) / 0.5),
+      transparent
+    );
+  }
+
+  .nexus-holographic {
+    background: radial-gradient(
+      circle at center,
+      hsl(var(--nexus-core) / 0.15) 0%,
+      transparent 60%
+    );
+  }
+
+  .nexus-synapse-beam {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--nexus-synapse)) 50%,
+      transparent 100%
+    );
+    animation: synapsePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes synapsePulse {
+    0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+    50% { opacity: 1; transform: scaleX(1); }
+  }
+
+  .nexus-chromatic {
+    position: relative;
+  }
+
+  .nexus-chromatic::before,
+  .nexus-chromatic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .nexus-chromatic.active::before {
+    background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 50%);
+    transform: translateX(-2px);
+    opacity: 0.5;
+  }
+
+  .nexus-chromatic.active::after {
+    background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 50%);
+    transform: translateX(2px);
+    opacity: 0.5;
+  }
+
+  /* Orbiting animation for decision chips */
+  @keyframes orbitSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .nexus-orbit {
+    animation: orbitSlow 30s linear infinite;
+  }
+
+  .nexus-orbit-reverse {
+    animation: orbitSlow 25s linear infinite reverse;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars (keep scroll) */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for @react-three/drei ScrollControls container */
+  div[style*="position: absolute"][style*="overflow-y: auto"],
+  div[style*="position: absolute"][style*="overflow-x: auto"] {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  div[style*="position: absolute"][style*="overflow-y: auto"]::-webkit-scrollbar,
+  div[style*="position: absolute"][style*="overflow-x: auto"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
